@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admin Dashboard - Visiora</title>
+    <link rel="stylesheet" href="css/adminDashboard.css" />
+  </head>
+  <body>
+    <header class="header">
+      <div class="header-container">
+        <div class="logo">
+          <a href="dashboard.html">Visiora</a>
+        </div>
+        <div class="profile-nav">
+          <button class="logout-button" id="logoutBtn">Logout</button>
+        </div>
+      </div>
+    </header>
+
+    <div class="container" style="margin-top: 30px">
+      <!-- Stats Cards -->
+      <div class="stats-grid">
+        <div class="stat-card primary">
+          <h3>Total Users</h3>
+          <div class="stat-value" id="totalUsers">0</div>
+        </div>
+        <div class="stat-card success">
+          <h3>Active Users</h3>
+          <div class="stat-value" id="activeUsers">0</div>
+        </div>
+      </div>
+
+      <!-- Users Table -->
+      <div class="users-table-container">
+        <div class="table-header">
+          <h2>Users</h2>
+          <div class="search-box">
+            <input type="text" id="searchInput" placeholder="Search users..." style="flex: 1" />
+            <button class="btn btn-secondary" id="searchUsersBtn">
+              <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" style="width: 16px; height: 16px">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+              </svg>
+              Search
+            </button>
+          </div>
+        </div>
+
+        <table class="users-table">
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>Email</th>
+              <th>Role</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="usersTableBody"></tbody>
+        </table>
+      </div>
+
+      <div class="photos-section">
+        <div class="table-header">
+          <h2>Uploaded Photos</h2>
+          <button class="btn btn-secondary" id="refreshPhotosBtn">Refresh</button>
+        </div>
+        <div id="photosGrid" class="photos-grid">
+          <div class="photos-empty">Loading photos...</div>
+        </div>
+      </div>
+    </div>
+
+    <script src="./js/adminDashboard.js"></script>
+  </body>
+</html>

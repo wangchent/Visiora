@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Visiora - Profile Page</title>
+    <link rel="stylesheet" href="./css/porfilePage.css" />
+  </head>
+  <body>
+    <!-- Header -->
+    <header class="header">
+      <div class="header-container">
+        <div class="logo">
+          <a href="dashboard.html">Visiora</a>
+        </div>
+
+        <nav class="nav">
+          <a href="dashboard.html" class="nav-link">Home</a>
+          <a href="about.html" class="nav-link">About Us</a>
+        </nav>
+        <div class="profile-nav">
+          <div class="user-avatar">
+            <a href="profilePage.html">
+              <img src="./img/pexels-photo-1704488.webp" alt="User" />
+            </a>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Profile Section -->
+    <section class="profile-section">
+      <img
+        id="profileAvatar"
+        src="./img/pexels-photo-1704488.webp"
+        alt="Profile"
+        class="profile-image"
+      />
+      <h1 class="profile-name" id="profileName">Loading...</h1>
+      <p class="profile-email" id="profileEmail"></p>
+      <p class="profile-meta">
+        <span id="profilePhotoCount">0 photos</span>
+      </p>
+      <div class="profile-buttons">
+        <a href="create.html">
+          <button class="btn btn-create">Create</button>
+        </a>
+        <a href="profileEdit.html">
+          <button class="btn btn-edit">Edit Profile</button>
+        </a>
+      </div>
+    </section>
+
+    <!-- Gallery Grid -->
+    <section class="gallery-section">
+      <div class="gallery-header">
+        <h2>My Uploads</h2>
+        <span class="gallery-count" id="profilePhotoCount">0 photos</span>
+      </div>
+      <div class="gallery" id="profileGallery"></div>
+      <p class="empty-state" id="profileEmpty" hidden>
+        You have not uploaded anything yet. Share your first photo!
+      </p>
+    </section>
+
+    <section class="gallery-section">
+      <div class="gallery-header">
+        <h2>Saved Pins</h2>
+        <span class="gallery-count" id="savedPhotoCount">0 pins</span>
+      </div>
+      <div class="gallery" id="savedGallery"></div>
+      <p class="empty-state" id="savedEmpty" hidden>
+        Save photos you love to find them quickly here.
+      </p>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="footer-container">
+        <p class="footer-copy">Copyright Visiora. All rights reserved.</p>
+      </div>
+    </footer>
+    <script src="./js/nav.js"></script>
+    <script src="./js/profile.js"></script>
+  </body>
+</html>

@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <link rel="stylesheet" href="css/create.css" />
+  </head>
+  <body>
+    <header class="header">
+      <div class="header-container">
+        <div class="logo">
+          <a href="dashboard.html">Visiora</a>
+        </div>
+
+        <nav class="nav">
+          <a href="dashboard.html" class="nav-link">Home</a>
+          <a href="about.html" class="nav-link">About Us</a>
+        </nav>
+        <div class="profile-nav">
+          <div class="user-avatar">
+            <a href="profilePage.html">
+              <img src="./img/pexels-photo-1704488.webp" alt="User" />
+            </a>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <div class="create-section">
+        <h1>Create</h1>
+        <p>Put your creations out into the world</p>
+      </div>
+
+      <div class="content-area">
+        <div class="upload-box">
+          <img src="img/iso.jpg" alt="" />
+        </div>
+
+        <div class="upload-section">
+          <form id="createForm" enctype="multipart/form-data">
+            <input
+              type="file"
+              id="fileInput"
+              name="image"
+              accept="image/*"
+              hidden
+            />
+            <div id="pdf-upload-box" class="pdf-upload-box">
+              <div class="pdf-icon">+</div>
+              <div class="upload-text">
+                <label for="fileInput" id="highlight" class="highlight"
+                  >Upload</label
+                >
+                <p class="subtitle">upload your images here</p>
+                <img id="preview" alt="Preview" hidden />
+              </div>
+            </div>
+            <label for="captionInput" class="caption-label">Caption</label>
+            <textarea
+              id="captionInput"
+              name="caption"
+              class="caption-input"
+              rows="3"
+              placeholder="Share the story behind this image..."
+            ></textarea>
+            <button type="submit" class="post-button">Upload Files</button>
+            <p class="upload-status" id="uploadStatus"></p>
+          </form>
+        </div>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <div class="footer-container">
+        <p class="footer-copy">Copyright Visiora. All rights reserved.</p>
+      </div>
+    </footer>
+    <script src="./js/nav.js"></script>
+    <script src="./js/create.js"></script>
+  </body>
+</html>

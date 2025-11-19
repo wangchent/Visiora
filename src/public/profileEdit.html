@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Edit Profile - Visiora</title>
+    <link rel="stylesheet" href="./css/profileEdit.css" />
+  </head>
+  <body>
+    <!-- Header -->
+    <header class="header">
+      <div class="header-container">
+        <div class="logo">
+          <a href="dashboard.html">Visiora</a>
+        </div>
+
+        <nav class="nav">
+          <a href="dashboard.html" class="nav-link">Home</a>
+          <a href="about.html" class="nav-link">About Us</a>
+        </nav>
+        <div class="profile-nav">
+          <div class="user-avatar">
+            <a href="profilePage.html">
+              <img src="./img/pexels-photo-1704488.webp" alt="User" />
+            </a>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container">
+      <h1 class="page-title">Edit Profile</h1>
+      <p class="page-subtitle">Edit your personal details here</p>
+
+      <form id="profileForm" enctype="multipart/form-data">
+        <div class="profile-picture-section">
+          <label class="profile-picture-label">Profile picture</label>
+          <div class="profile-picture-container">
+            <img
+              id="avatarPreview"
+              src="./img/pexels-photo-1704488.webp"
+              alt="Profile Picture"
+              class="profile-picture"
+            />
+            <input
+              type="file"
+              id="avatarInput"
+              name="avatar"
+              accept="image/*"
+              hidden
+            />
+            <button type="button" class="change-button" id="changeAvatar">
+              Change
+            </button>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="firstName">First Name</label>
+          <input type="text" id="firstName" class="form-input" />
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="lastName">Last Name</label>
+          <input type="text" id="lastName" class="form-input" />
+        </div>
+
+        <button type="submit" class="save-button">Save Changes</button>
+        <p class="status-text" id="profileStatus"></p>
+      </form>
+
+      <section class="security-section">
+        <h2 class="section-heading">Account security</h2>
+        <div class="security-card">
+          <div class="security-header">
+            <div>
+              <h3>Two-factor authentication (2FA)</h3>
+              <p id="twoFactorStatusText" class="security-subtitle">
+                Loading current status...
+              </p>
+            </div>
+            <button type="button" class="outline-button" id="twoFactorSetupBtn">
+              Set up 2FA
+            </button>
+          </div>
+
+          <div class="twofactor-setup hidden" id="twoFactorSetupContainer">
+            <ol class="twofactor-steps">
+              <li>Open Google Authenticator or any TOTP app.</li>
+              <li>Tap the "+" button and scan this QR code.</li>
+              <li>Enter the 6-digit code below to confirm.</li>
+            </ol>
+            <div class="twofactor-qr" id="twoFactorQrWrapper">
+              <img
+                id="twoFactorQrImage"
+                alt="Scan this QR code with Google Authenticator"
+              />
+            </div>
+            <p class="secret-hint">
+              Can't scan it? Enter this code manually:
+              <span id="twoFactorSecretText"></span>
+            </p>
+            <form id="twoFactorVerifyForm" class="twofactor-form">
+              <label for="twoFactorCodeInput">6-digit code</label>
+              <input
+                type="text"
+                id="twoFactorCodeInput"
+                maxlength="6"
+                inputmode="numeric"
+                placeholder="123456"
+                required
+              />
+              <button type="submit" class="save-button secondary">
+                Verify &amp; enable
+              </button>
+            </form>
+          </div>
+
+          <div class="twofactor-disable hidden" id="twoFactorDisableSection">
+            <p>Enter a current authentication code to disable 2FA.</p>
+            <form id="twoFactorDisableForm" class="twofactor-form">
+              <label for="twoFactorDisableCode">Authentication code</label>
+              <input
+                type="text"
+                id="twoFactorDisableCode"
+                maxlength="6"
+                inputmode="numeric"
+                placeholder="123456"
+                required
+              />
+              <button type="submit" class="danger-button">
+                Disable 2FA
+              </button>
+            </form>
+          </div>
+
+          <p class="status-text" id="twoFactorStatusMessage"></p>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="footer-container">
+        <p class="footer-copy">Copyright Visiora. All rights reserved.</p>
+      </div>
+    </footer>
+    <script src="./js/nav.js"></script>
+    <script src="./js/profileEdit.js"></script>
+  </body>
+</html>

@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Visiora - Travel Photography</title>
+    <link rel="stylesheet" href="./css/styles.css" />
+  </head>
+  <body>
+    <!-- Header -->
+    <header class="header">
+      <div class="header-container">
+        <div class="logo">
+          <a href="dashboard.html">Visiora</a>
+        </div>
+
+        <nav class="nav">
+          <a href="dashboard.html" class="nav-link">Home</a>
+          <a href="about.html" class="nav-link">About Us</a>
+        </nav>
+        <div class="profile-nav">
+          <div class="user-avatar">
+            <a href="profilePage.html">
+              <img src="./img/pexels-photo-1704488.webp" alt="User" />
+            </a>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <div class="masonry-grid" id="dashboardGrid"></div>
+      <p class="empty-state" id="dashboardEmpty" hidden>
+        No photos yet. Be the first to share something beautiful.
+      </p>
+    </main>
+
+    <div class="photo-modal" id="photoModal" hidden>
+      <div class="photo-modal__overlay" id="photoModalOverlay"></div>
+      <div class="photo-modal__content" role="dialog" aria-modal="true">
+        <button class="photo-modal__close" id="photoModalClose" aria-label="Close">
+          X
+        </button>
+        <div class="photo-modal__image-wrapper">
+          <img id="photoModalImage" alt="Selected photo" />
+        </div>
+        <div class="photo-modal__details">
+          <div class="photo-modal__user">
+            <img id="photoModalAvatar" alt="Author" />
+            <div>
+              <p id="photoModalAuthor"></p>
+              <p class="photo-modal__date" id="photoModalDate"></p>
+            </div>
+          </div>
+          <p id="photoModalCaption" class="photo-modal__caption"></p>
+          <div class="photo-modal__actions">
+            <button class="photo-modal__save-btn" id="photoSaveBtn">
+              Save
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="footer-container">
+        <p class="footer-copy">Copyright Visiora. All rights reserved.</p>
+      </div>
+    </footer>
+    <script src="./js/nav.js"></script>
+    <script src="./js/dashboard.js"></script>
+  </body>
+</html>

@@ -1,0 +1,12 @@
+if (res.ok) {
+        window.location.href = "./login.html"; // 👈 Redirect after success
+      } else {
+        alert(data.message || "Signup failed. Please try again.");
+      }
+    } catch (err) {
+      console.error("Signup error:", err);
+      alert("Something went wrong. Please try again.");
+    }
+  });
+});
+

@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Visiora - Login</title>
+    <link rel="stylesheet" href="./css/login.css" />
+    <style></style>
+  </head>
+  <body>
+    <div class="container">
+      <div class="image-section">
+        <img src="./img/1.jpg" alt="Traditional Bhutanese architecture" />
+      </div>
+      <div class="form-section">
+        <h1 class="logo">Visiora</h1>
+        <h2 class="form-title">Login</h2>
+        <p class="register-text">
+          Not a member yet? <a href="index.html">Register now</a>
+        </p>
+
+        <form>
+          <div class="form-group">
+            <input
+              type="email"
+              id="loginEmail"
+              name="email"
+              class="form-input"
+              placeholder="Email"
+              required
+            />
+          </div>
+          <div class="form-group">
+            <input
+              type="password"
+              id="loginPassword"
+              name="password"
+              class="form-input"
+              placeholder="Password"
+              required
+            />
+          </div>
+          <button type="submit" class="sign-in-button">Sign In</button>
+          <div class="forgot-password">
+            <a href="#">Forgot your password?</a>
+          </div>
+        </form>
+      </div>
+    </div>
+    <div class="modal-overlay" id="forgotPasswordModal" aria-hidden="true">
+      <div
+        class="modal-card"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="forgotPasswordTitle"
+      >
+        <button
+          class="modal-close"
+          id="closeForgotModal"
+          aria-label="Close dialog"
+        >
+          &times;
+        </button>
+        <h3 id="forgotPasswordTitle">Reset password</h3>
+        <p class="modal-subtitle">
+          Enter your account email and we'll send a one-time passcode (OTP).
+        </p>
+
+        <form id="requestOtpForm" class="modal-form">
+          <label for="resetEmail">Email address</label>
+          <input
+            type="email"
+            id="resetEmail"
+            placeholder="you@example.com"
+            required
+          />
+          <button type="submit" class="modal-btn">Send OTP</button>
+        </form>
+
+        <form id="resetPasswordForm" class="modal-form hidden">
+          <p class="otp-hint">
+            OTP sent to <span id="otpEmailDisplay"></span>. It expires in 10
+            minutes.
+          </p>
+          <label for="otpInput">One-time passcode</label>
+          <input
+            type="text"
+            id="otpInput"
+            maxlength="6"
+            inputmode="numeric"
+            placeholder="6-digit OTP"
+            required
+          />
+          <label for="newPasswordInput">New password</label>
+          <input
+            type="password"
+            id="newPasswordInput"
+            placeholder="Enter new password"
+            required
+          />
+          <label for="confirmPasswordInput">Confirm password</label>
+          <input
+            type="password"
+            id="confirmPasswordInput"
+            placeholder="Re-enter new password"
+            required
+          />
+          <button type="submit" class="modal-btn">Reset password</button>
+        </form>
+
+        <div class="modal-status" id="forgotStatus"></div>
+      </div>
+    </div>
+    <div class="modal-overlay" id="twoFactorModal" aria-hidden="true">
+      <div
+        class="modal-card"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="twoFactorTitle"
+      >
+        <button class="modal-close" id="closeTwoFactorModal" aria-label="Close dialog">
+          &times;
+        </button>
+        <h3 id="twoFactorTitle">Two-factor authentication</h3>
+        <p class="modal-subtitle">
+          Enter the 6-digit code from your authenticator app for
+          <span id="twoFactorEmailDisplay"></span>.
+        </p>
+        <form id="twoFactorForm" class="modal-form">
+          <label for="twoFactorCodeInput">Authentication code</label>
+          <input
+            type="text"
+            id="twoFactorCodeInput"
+            maxlength="6"
+            inputmode="numeric"
+            placeholder="123456"
+            required
+          />
+          <button type="submit" class="modal-btn">Verify &amp; continue</button>
+        </form>
+        <div class="modal-status" id="twoFactorStatus"></div>
+      </div>
+    </div>
+    <script src="./js/login.js"></script>
+  </body>
+</html>
